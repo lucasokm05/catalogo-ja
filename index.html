@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Catálogo de produtos com busca, filtros, favoritos e gerenciamento local, integrado à DummyJSON.">
+  <meta name="theme-color" content="#111827">
+  <title>Catálogo Já | Produtos e API</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="container topo__conteudo">
+      <a class="marca" href="./" aria-label="Catálogo Já - início" data-i18n-aria-label="brandHome">
+        <span class="marca__icone" aria-hidden="true">CJ</span>
+        <span>Catálogo<span class="marca__destaque">Já</span><small data-i18n="brandSubtitle">CONSULTA DE PRODUTOS</small></span>
+      </a>
+      <div class="topo__acoes">
+        <label class="seletor-idioma" for="idioma"><span data-i18n="language">Idioma</span>
+          <select id="idioma" aria-label="Selecionar idioma" data-i18n-aria-label="languageAria">
+            <option value="pt-BR" data-i18n="portuguese">Português (Brasil)</option>
+            <option value="en" data-i18n="english">Inglês</option>
+          </select>
+        </label>
+        <label class="seletor-moeda" for="moeda"><span data-i18n="currency">Moeda</span>
+          <select id="moeda" aria-label="Selecionar moeda" data-i18n-aria-label="currencyAria">
+            <option value="BRL" data-i18n="brazilianReal">Real brasileiro (R$)</option>
+            <option value="USD" data-i18n="usDollar">Dólar americano (US$)</option>
+          </select>
+        </label>
+        <button id="btn-novo" class="btn btn--primario" type="button"><span aria-hidden="true">＋</span> <span data-i18n="newProduct">Novo produto</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container principal">
+    <section class="introducao" aria-labelledby="titulo-principal">
+      <div>
+        <p class="sobretitulo" data-i18n="catalogEyebrow">CATÁLOGO INTEGRADO A UMA API</p>
+        <h1 id="titulo-principal" data-i18n="headline">Encontre o produto ideal.</h1>
+        <p class="introducao__texto" data-i18n="intro">Explore produtos, refine sua busca e gerencie sua própria lista.</p>
+      </div>
+      <div class="introducao__selo"><span class="ponto-online" aria-hidden="true"></span> <span data-i18n="apiBadge">API DummyJSON</span></div>
+    </section>
+
+    <section class="painel-filtros" aria-label="Filtros do catálogo" data-i18n-aria-label="filtersAria">
+      <form id="form-busca" class="busca" role="search">
+        <label class="sr-only" for="busca" data-i18n="searchPlaceholder">Buscar por nome do produto</label>
+        <span class="busca__icone" aria-hidden="true">⌕</span>
+        <input id="busca" type="search" placeholder="Buscar produto pelo nome..." data-i18n-placeholder="searchPlaceholder" autocomplete="off">
+        <button class="btn btn--primario busca__botao" type="submit" data-i18n="search">Buscar</button>
+      </form>
+
+      <div class="filtros">
+        <label for="origem"><span data-i18n="source">Origem</span>
+          <select id="origem">
+            <option value="api" data-i18n="apiCatalog">Catálogo da API</option>
+            <option value="local" data-i18n="myProducts">Meus produtos</option>
+          </select>
+        </label>
+        <label for="categoria"><span data-i18n="category">Categoria</span>
+          <select id="categoria"><option value="" data-i18n="allCategories">Todas as categorias</option></select>
+        </label>
+        <label for="ordem"><span data-i18n="sortBy">Ordenar por</span>
+          <select id="ordem">
+            <option value="" data-i18n="relevance">Relevância</option>
+            <option value="price:asc" data-i18n="lowestPrice">Menor preço</option>
+            <option value="price:desc" data-i18n="highestPrice">Maior preço</option>
+            <option value="title:asc" data-i18n="nameAZ">Nome (A–Z)</option>
+            <option value="rating:desc" data-i18n="bestRating">Melhor avaliação</option>
+          </select>
+        </label>
+        <label class="favoritos-filtro" for="so-favoritos">
+          <input id="so-favoritos" type="checkbox">
+          <span data-i18n="favoritesOnly">Somente favoritos</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="resumo" id="resumo" aria-label="Resumo dos produtos" data-i18n-aria-label="summaryAria" aria-live="polite"></section>
+
+    <div class="lista-cabecalho">
+      <div>
+        <h2 data-i18n="products">Produtos</h2>
+        <p id="subtitulo-lista">Resultados disponíveis no catálogo</p>
+      </div>
+      <span class="contador" id="contador-produtos">—</span>
+    </div>
+
+    <p id="status" class="status" role="status" aria-live="polite">Preparando catálogo...</p>
+    <section id="lista" class="grade" aria-label="Produtos" data-i18n-aria-label="products"></section>
+
+    <nav class="paginacao" aria-label="Navegação entre páginas" data-i18n-aria-label="paginationAria">
+      <button id="btn-ant" class="btn btn--secundario" type="button" data-i18n="previous">← Anterior</button>
+      <span id="pagina-info" aria-live="polite">Página 1 de 1</span>
+      <button id="btn-prox" class="btn btn--secundario" type="button" data-i18n="next">Próxima →</button>
+    </nav>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape__conteudo">
+      <span><strong>Catálogo Já</strong> · <span data-i18n="footerProject">Projeto final de JavaScript</span></span>
+      <span><span data-i18n="demoData">Dados de demonstração:</span> <a href="https://dummyjson.com/docs/products" target="_blank" rel="noopener noreferrer">DummyJSON API</a></span>
+    </div>
+  </footer>
+
+  <dialog id="dlg-detalhe" class="modal" aria-labelledby="detalhe-titulo"></dialog>
+
+  <dialog id="dlg-form" class="modal modal--form" aria-labelledby="form-titulo">
+    <form id="form-produto" novalidate>
+      <div class="modal__cabecalho">
+        <div>
+          <p class="sobretitulo" data-i18n="localManagement">GERENCIAMENTO LOCAL</p>
+          <h2 id="form-titulo">Novo produto</h2>
+        </div>
+        <button type="button" class="btn-fechar" id="btn-cancelar" aria-label="Fechar formulário" data-i18n-aria-label="closeForm">×</button>
+      </div>
+      <input type="hidden" id="p-id">
+      <div class="form-grid">
+        <label class="campo campo--largo" for="p-titulo"><span data-i18n="productName">Nome do produto</span> <span>*</span>
+          <input id="p-titulo" name="titulo" type="text" minlength="3" maxlength="100" autocomplete="off" aria-describedby="erro-titulo">
+          <small class="erro" id="erro-titulo" data-erro="titulo" aria-live="polite"></small>
+        </label>
+        <label class="campo" for="p-preco"><span id="rotulo-preco">Preço (R$)</span> <span>*</span>
+          <input id="p-preco" name="preco" type="number" min="0.01" step="0.01" inputmode="decimal" aria-describedby="erro-preco preco-ajuda">
+          <small class="ajuda-campo" id="preco-ajuda">Informe o valor na moeda selecionada. A conversão é aplicada automaticamente.</small>
+          <small class="erro" id="erro-preco" data-erro="preco" aria-live="polite"></small>
+        </label>
+        <label class="campo" for="p-estoque"><span data-i18n="stock">Estoque</span> <span>*</span>
+          <input id="p-estoque" name="estoque" type="number" min="0" step="1" inputmode="numeric" aria-describedby="erro-estoque">
+          <small class="erro" id="erro-estoque" data-erro="estoque" aria-live="polite"></small>
+        </label>
+        <label class="campo campo--largo" for="p-categoria"><span data-i18n="categoryLabel">Categoria</span> <span>*</span>
+          <input id="p-categoria" name="categoria" type="text" list="lista-cats" maxlength="50" autocomplete="off" aria-describedby="erro-categoria">
+          <datalist id="lista-cats"></datalist>
+          <small class="erro" id="erro-categoria" data-erro="categoria" aria-live="polite"></small>
+        </label>
+        <label class="campo campo--largo" for="p-imagem"><span data-i18n="imageUrl">URL da imagem</span>
+          <input id="p-imagem" name="imagem" type="url" placeholder="https://exemplo.com/imagem.jpg" data-i18n-placeholder="imageUrlPlaceholder" aria-describedby="erro-imagem">
+          <small class="erro" id="erro-imagem" data-erro="imagem" aria-live="polite"></small>
+        </label>
+        <label class="campo campo--largo" for="p-descricao"><span data-i18n="description">Descrição</span> <span>*</span>
+          <textarea id="p-descricao" name="descricao" rows="4" minlength="10" maxlength="500" aria-describedby="erro-descricao"></textarea>
+          <small class="erro" id="erro-descricao" data-erro="descricao" aria-live="polite"></small>
+        </label>
+      </div>
+      <p class="form-observacao" data-i18n="requiredFields">* Campos obrigatórios. Produtos criados ficam salvos neste navegador.</p>
+      <div class="modal__acoes">
+        <button type="button" class="btn btn--secundario" id="btn-cancelar-rodape" data-i18n="cancel">Cancelar</button>
+        <button type="submit" class="btn btn--primario" id="btn-salvar" data-i18n="saveProduct">Salvar produto</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
